@@ -1,0 +1,14 @@
+A - Atomicity -  Either all Transactions of a da
+C - Consistency
+I - Isolation
+D - Durability
+
+Transactions 
+    Read(A) or Write(A)
+    Transactions first perform Read()
+    Ti: Read(A)
+        A=A-50
+        Write(A)
+        Read(B)
+        B=B+50
+        Write(B)
