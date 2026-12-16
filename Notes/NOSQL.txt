@@ -1,0 +1,66 @@
+Chapter 3 
+Introduction to NoSQL database
+
+mongosh - search
+use dbs - to start using dbs
+use collection_name : to create new database
+db.createCollection('Collection_name')
+db.createCollection('Employees') :  create collection in the database
+
+show collections
+{} document
+db.Department.insertOne({Did:101,Dname:'MCA'}) : insertion of values in collection , and collection Department is created in the database Company
+db.Employees.insertOne({Empid:1,Empname:'Shweta',Salary:20000})
+db.Employees.find() : to see values in collections
+ db.Employees.insertOne({Empid:2,Empname:'Shreya'}) : can insert values having same primary key as it is non relationald database
+db.Employees.find({Empid:2}) : gives output for 2 records as both have same id
+db.Employees.insertMany([{ Empid: 1, Empname: 'Arya', Salary: 30000 }, { Empid: 3, Empname: 'Harsha', Salary: 25000 }, { Empid: 3, Empname: 'Avani', Salary: 15000 }]) : insert many records at once
+db.Employees.find() : prints the inserted data
+db.Employees.updateOne({Empname:'Sayali'},{$set:{Salary:25000}}) : update salary
+db.Employees.find({Empname:'Sayali'}) : find updated value
+db.Employees.updateMany({},{$set:{id}}) //set replaces value in db
+
+db.findOne({Hobbies:'Singing'})
+db.Employees.find({Hobbies:'Singing'}).count()
+db.Employees.updateOne({EName"'Aditi'},)
+db.Employees.find({'idcards.haspancard':true}) to show data having pancard
+db.Employees.find({'idcards.haspancard':false}) to show data not having pancard
+
+**SQL** SELECT * FROM Employees WHERE salary>10000
+*In NoSQL*
+db.Employees.find({Salary:{$gt:15000}}) :find salary of employess greater than 15000
+db.Employees.find({Salary:{$gte:15000}}) :find salary of employess greater than and equal to 15000
+db.Employees.find({Salary:{$lt:15000}}) :find salary of employess less than 15000
+db.Employees.find({Salary:{$lte:15000}}) :find salary of employess less than or equal to 15000
+db.Employees.find({Salary:{$ne:15000}}) :find salary of employess not equal to 15000
+db.Employees.find({Salary:{gte:15000,$lte:25000}}) : salary between 15000 - 25000
+db.Employees.find({EName:{$nin:['Ram','Aditi']}}) :not in ...except Ram and Aditi show data
+db.Employees.find({EName:{$in:['Ram','Aditi']}}) :in ...only Ram and Aditi record shown
+
+Chapter 3 
+Introduction to NoSQL database
+
+mongosh - search
+use dbs - to start using dbs
+use collection_name : to create new database
+db.createCollection('Employees') :  create collection in the database
+db.createColelction('Collection_name')
+show collections
+{} document
+db.Department.insertOne({Did:101,Dname:'MCA'}) : insertion of values in collection , and collection Department is created in the database Company
+db.Employees.insertOne({Empid:1,Empname:'Shweta',Salary:20000})
+db.Employees.find() : to see values in collections
+ db.Employees.insertOne({Empid:2,Empname:'Shreya'}) : can insert values having same primary key as it is non relationald database
+db.Employees.find({Empid:2}) : gives output for 2 records as both have same id
+db.Employees.insertMany([{ Empid: 1, Empname: 'Arya', Salary: 30000 }, { Empid: 3, Empname: 'Harsha', Salary: 25000 }, { Empid: 3, Empname: 'Avani', Salary: 15000 }]) : insert many records at once
+db.Employees.find() : prints the inserted data
+db.Employees.updateOne({Empname:'Sayali'},{$set:{Salary:25000}}) : update salary
+db.Employees.find({Empname:'Sayali'}) : find updated value
+db.Employees.updateMany({},{$set:{id}})
+
+db.findOne({Hobbies:'Singing'})
+db.Employees.find({Hobbies:'Singing'}).count()
+db.Employees.updateOne({EName"'Aditi'},)
+db.Employees.find({'idcards.haspancard':true}) to show data having pancard
+db.Employees.find({'idcards.haspancard':false}) to show data not having pancard
+
