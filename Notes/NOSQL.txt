@@ -64,3 +64,50 @@ db.Employees.updateOne({EName"'Aditi'},)
 db.Employees.find({'idcards.haspancard':true}) to show data having pancard
 db.Employees.find({'idcards.haspancard':false}) to show data not having pancard
 
+**SQL** SELECT * FROM Employees WHERE salary>10000
+*In NoSQL*
+db.Employees.find({Salary:{$gt:15000}}) :find salary of employess greater than 15000
+db.Employees.find({Salary:{$gte:15000}}) :find salary of employess greater than and equal to 15000
+db.Employees.find({Salary:{$lt:15000}}) :find salary of employess less than 15000
+db.Employees.find({Salary:{$lte:15000}}) :find salary of employess less than or equal to 15000
+db.Employees.find({Salary:{$ne:15000}}) :find salary of employess not equal to 15000
+db.Employees.find({Salary:{gte:15000,$lte:25000}}) : salary between 15000 - 25000
+db.Employees.find({EName:{$nin:['Ram','Aditi']}}) :neither...not in ...except Ram and Aditi show data
+db.Employees.find({EName:{$in:['Ram','Aditi']}}) :in ...only Ram and Aditi record shown
+db.Employees.find({$and:[{Salary:25000},{EName:'Ram'}]}) :and operator ...
+db.Employees.find({$or:[{Salary:25000},{EName:'Gita'}]}) :or operator ...
+
+db.Employees.updateOne({EName:'Ram'},{inc:{Salary:100}})
+db.Employees.find({EName:'Ram'})
+db.EMployees.updateMany({},{inc:{Salary:500}}) :update many records, increments salary of all records with 500
+db.Employees.find({}).sort({salary:1}) //sort salary in ascending order
+db.Employees.find({}).sort({salary:-1}) //sort salary in descending order
+
+Groupby
+db.Employees.aggregate([{$group:{_id:'$department',count:{$sum:1}}}]) //returns count of document based on department
+db.Employees.aggregate([{$group:{_id:'$Salary',count:{$sum:1}}}])
+db.Employees.aggregate([{$group:{_id:'$Hobbies',count:{$sum:1}}}])
+
+update - add more hobbies
+db.Employees.updateOne({EName:'Sanjay'},{push:{Hobbies:'Baskketball'}}) //push appends to the list
+db.Employees.find({EName:'Sanjay'})
+db.Employees.updateMany({EName:{$in:['Sanjay','Aditi']}},{$push:{Hobbies:{$each:['Basketball','Photography']}}})
+
+//Find employees with multiple hobbies
+//the argument to $size must be a work on an array type, not work on a string
+db.Employees.find({$expr:{$gt:[{$size:'Hobbies'},1]}}) //gt-greater than
+db.Employees.find({$expr:{$lt:[{$size:'Hobbies'},1]}}) //lt-lesser than
+
+db.Employees.updateOne({EName:'Gita'},{$unset:{Hobbies:''}}) // remove hobbies field from Gita
+db.Employees.find({EName:'Gita'})
+db.Employees.updateMany({},{$unset:{Hobbies:''}})
+
+//Adding specific date to a single employee
+db.Employees.updateOne({EName:'Ram'},{$set:{DOJ:new Date('2025-10-12')}}) // updateOne -- do this to every employee
+db.Employees.updateMany({},{$set:{DOJ:new Date('2026-01-01')}}) // updateMany
+
+db.Employees.updateMany({},{$set:{DOJ:new Date()}}) // if date is not specifies then current system date is taken
+
+db.Employees.find({DOJ:{gt:new Date("2025-11-01")}}) //find employees who joined after a specific date 
+
+db.Employees.find({_id:ObjectId('object_id from data')},{EName:1,DOJ:1,Salary:1,_id:1}) //try changing to 0
