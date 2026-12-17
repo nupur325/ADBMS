@@ -79,7 +79,7 @@ db.Employees.find({$or:[{Salary:25000},{EName:'Gita'}]}) :or operator ...
 
 db.Employees.updateOne({EName:'Ram'},{inc:{Salary:100}})
 db.Employees.find({EName:'Ram'})
-db.EMployees.updateMany({},{inc:{Salary:500}}) :update many records, increments salary of all records with 500
+db.Employees.updateMany({},{inc:{Salary:500}}) :update many records, increments salary of all records with 500
 db.Employees.find({}).sort({salary:1}) //sort salary in ascending order
 db.Employees.find({}).sort({salary:-1}) //sort salary in descending order
 
@@ -111,3 +111,28 @@ db.Employees.updateMany({},{$set:{DOJ:new Date()}}) // if date is not specifies 
 db.Employees.find({DOJ:{gt:new Date("2025-11-01")}}) //find employees who joined after a specific date 
 
 db.Employees.find({_id:ObjectId('object_id from data')},{EName:1,DOJ:1,Salary:1,_id:1}) //try changing to 0
+
+Find the document where the salary is not set to 30000
+db.Employees.find({Salary:{$ne:30000}})
+
+db.Employees.find({Empname:{$regex:/^S}}) // Empname begins with
+db.Employees.find({EName:{$regex:'$s',options:'i'}})  // display data with small and capital letter both
+
+db.Employees.updateOne({Name:'Saloni'},{$set:{Name:'saloni'}})  //update Name
+db.Employees.find(Name:'saloni')
+db.Employees.find({Name:{$regex:'/i$/',$options:'i'}}) //name ends with alphabet
+db.Employees.find({Empname:{$regex:/r/,$options:'i'}}) // position of e 
+
+db.Employees.find({_id:ObjectId('6b236ba19382e7a23e02618e'),},{Empname:1,Salary:1,_id:0}) //dont display object id
+db.Employees.find({},{Empname:1,Salary:1,_id:0})
+
+db.Employees.find().skip(2).limit(3) // retrieve 3rd,4th,5th document from student
+db.Employees.updateMany({ID:{$in:[3,4]}},{$set:{Salary:null}}) //update salary where not null
+db.Employees.find({Salary:null})
+db.Employees.updateMany({ID:{$in:[1,2]}},{$unset:{Salary:''}})
+
+db.Employees.deleteOne({Name:'Shreya'})
+db.Employees.deleteMany({Salary:15000})
+
+db.Employees.drop() // drop collection
+db.dropDatabase() // drop database
